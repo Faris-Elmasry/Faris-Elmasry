@@ -1,6 +1,6 @@
-# Faris Elmasry
+# Faris Mounir
 
-**Full-Stack Engineer** · Laravel, NestJS, React / Next.js, Flutter · Cairo, Egypt
+**Software Engineer** · Laravel, NestJS, React / Next.js, Flutter · Cairo, Egypt
 
 I build business software end to end: data model, API, web and mobile apps, tests and deployment. Most of my work is in private repositories, so this page explains what I built, the hard parts, and what I measured. I'm happy to walk through any of it on a call.
 
