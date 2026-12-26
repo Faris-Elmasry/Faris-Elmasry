@@ -7,11 +7,14 @@ I build business software end to end: data model, API, web and mobile apps, test
 ## Selected work
 
 ### [Itafa2na](https://itafa2na.tech): a home-finishing marketplace for Egypt
-Connects clients, craftsmen and material merchants. Flutter app, NestJS API, Next.js website and admin.
+Connects homeowners, craftsmen and material merchants. I designed, built and run it alone: Flutter app, NestJS API, Next.js website in six languages, and admin.
+
+**Live:** [website](https://itafa2na.tech/en) · [Google Play](https://play.google.com/store/apps/details?id=tech.itafa2na.app) (500+ downloads)
 
 - Load-tested the live API, then found and fixed two race conditions: a coupon limited to 2 uses could be claimed 6 times by simultaneous requests, and a daily limit could be exceeded the same way
 - Merchant offers reach the craftsman's screen in about 100 ms over WebSockets
 - Notifications run through a PostgreSQL queue (`FOR UPDATE SKIP LOCKED`) with retries, so a failed push is not lost
+- Database constraints stop one bank transfer from being credited twice, even when two requests arrive together
 - An automated audit makes 54 attempts to read another user's data across a full deal
 - The material calculator exists in TypeScript and Dart; one shared set of golden test cases keeps them in agreement
 
