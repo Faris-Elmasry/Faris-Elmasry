@@ -2,9 +2,38 @@
 
 **Software Engineer** · Laravel, NestJS, React / Next.js, Flutter · Cairo, Egypt
 
-I build business software end to end: data model, API, web and mobile apps, tests and deployment. Most of my work is in private repositories, so this page explains what I built, the hard parts, and what I measured. I'm happy to walk through any of it on a call.
+I build SaaS products end to end: data model, API, web and mobile apps, billing, tests and deployment. Most of the code is in private repositories, so this page explains what each product does, what I built in it, and the hard parts. I'm happy to walk through any of it on a call.
 
 ## Selected work
+
+### [Online MS](https://online-ms.io/en): safety and compliance platform
+Multi-tenant SaaS that companies use to run their ISO and safety management: forms, documents, audits, actions and live compliance status. Built with the team at Smoothware.
+
+**Live:** [website](https://online-ms.io/en) · [App Store](https://apps.apple.com/app/online-ms/id6835533452) · [Google Play](https://play.google.com/store/apps/details?id=io.onlinems.app)
+
+- I built the mobile app for iOS and Android, from the first commit to both stores
+- Work done without internet is queued on the phone in SQLite and sent in order later. Each change carries an idempotency key, so a retry never creates a duplicate
+- When someone changed the same record on the web in the meantime, the app shows the conflict and the user decides
+- Push notifications, two-factor login, fingerprint and Face ID unlock, and QR scanning
+
+`Laravel` `React` `Inertia` `React Native` `Expo` `MySQL` `Redis`
+
+### [Dialupy](https://dialupy.com): AI agents that make sales calls
+An AI voice agent calls a list of leads, holds the conversation, books the meeting and writes the result to the CRM. Built with the team at Smoothware.
+
+- I built large parts of it: the customer portal, outbound calling, and the Asterisk layer that connects phone lines to a real-time voice model
+- Every customer's leads, calls and do-not-call list are isolated from the others
+- Call flows, transcripts, call scoring and a prepaid wallet
+
+`Laravel` `PostgreSQL` `Asterisk` `Real-time voice AI`
+
+### [Smoothfunnels](https://smoothfunnels.ai): AI landing pages for agencies
+Reads a company's website, writes landing pages in its own voice and look, and publishes them to WordPress. Built with the team at Smoothware.
+
+- I work on the engine that generates and renders the pages, the scanner that reads a site's design, and the WordPress plugin
+- Generated facts are checked against the source website before a page goes live
+
+`Laravel` `React` `Inertia` `MariaDB` `Redis` `LLM APIs` `Stripe`
 
 ### [Itafa2na](https://itafa2na.tech): a home-finishing marketplace for Egypt
 Connects homeowners, craftsmen and material merchants. I designed, built and run it alone: Flutter app, NestJS API, Next.js website in six languages, and admin.
@@ -20,36 +49,17 @@ Connects homeowners, craftsmen and material merchants. I designed, built and run
 
 `Flutter` `NestJS` `Prisma` `PostgreSQL` `PostGIS` `Next.js`
 
-### Café and gaming lounge system
-Point of sale, timed rooms, stock and shifts. Co-developed.
+### Website platform
+One Laravel application that serves many customer websites, each on its own domain. I am its main developer at Smoothware.
 
-- The branch server works fully offline and syncs to the cloud through a transactional outbox
-- Money is stored in integer piastres; room pricing is checked against an independent calculation over 10,000 random sessions
-- Cut the monthly report from 1,005 ms to 74 ms on one CPU core with a year of data, by storing daily summaries that rebuild themselves when a day changes
+- Tenant isolation by host, and a custom domain set up from the panel with one button
+- Paid modules with Stripe: proration, 3-D Secure, promotion codes and failed-payment handling
 
-`NestJS` `SQLite` `Drizzle` `PostgreSQL` `React`
+`Laravel` `Filament` `Livewire` `MySQL` `Stripe`
 
-### Gym management system
-Memberships, attendance, personal-training payouts, cash shifts and a member app.
-
-- Tested on a year of simulated data (2,000 members, 113,000 check-ins): one check-in takes 13 ms
-- Cut the member retention page from 305 ms to 52 ms
-- Records every change automatically, with before and after values for sensitive ones
-
-`NestJS` `Prisma` `PostgreSQL` `React` `Turborepo`
-
-### Customer-service chatbot platform
-Multi-tenant: one back end serves many client websites, and each bot answers only from its own client's content.
-
-- Client-defined webhook tools are protected against server-side request forgery: HTTPS only, private address ranges blocked, redirects refused, checked again on every call
-- Ships as a script tag, a WordPress plugin and messaging-channel integrations
-
-`Next.js` `TypeScript` `PostgreSQL` `pgvector` `LLM APIs`
-
-### Point of sale with instalments
-Desktop cashier for retail and phone shops: instalment contracts, IMEI and warranty tracking, repairs, and a separate licensing service.
-
-`Tauri` `NestJS` `TypeORM` `SQLite` `React`
+### Also built
+- **Café and gaming lounge system** (co-developed): the branch server works fully offline and syncs to the cloud through a transactional outbox
+- **Chatbot platform:** one back end serves many websites, and each bot answers only from its own client's content
 
 ## Public code
 
